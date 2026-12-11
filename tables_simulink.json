@@ -1,0 +1,31 @@
+{
+ "comparison": [
+  {"name": "PI + DOB", "sigma_e": 3.446423e-02, "sigma_pct": 0.020724, "max_e": 7.117378e-02, "max_pct": 0.042798, "peak_u": 1054.307467, "rms_du": 0.264150, "J": 2.188732e-01, "updates": 0},
+  {"name": "PI + DOB, anti-windup", "sigma_e": 2.692187e-02, "sigma_pct": 0.016189, "max_e": 5.524115e-02, "max_pct": 0.033218, "peak_u": 1054.307467, "rms_du": 0.242514, "J": 1.313265e-01, "updates": 0},
+  {"name": "DOB only", "sigma_e": 8.994861e-03, "sigma_pct": 0.005409, "max_e": 1.239062e-02, "max_pct": 0.007451, "peak_u": 166.576169, "rms_du": 0.169298, "J": 1.448725e-03, "updates": 0},
+  {"name": "LQR (observer, no DOB)", "sigma_e": 6.618560e-02, "sigma_pct": 0.039799, "max_e": 9.757000e-02, "max_pct": 0.058671, "peak_u": 288.040049, "rms_du": 0.069402, "J": 9.466747e-02, "updates": 0},
+  {"name": "LQR + DOB", "sigma_e": 5.736016e-03, "sigma_pct": 0.003449, "max_e": 8.466931e-03, "max_pct": 0.005091, "peak_u": 288.039123, "rms_du": 0.173515, "J": 1.056992e-03, "updates": 0},
+  {"name": "Actor-critic, every instant", "sigma_e": 5.741175e-03, "sigma_pct": 0.003452, "max_e": 8.470871e-03, "max_pct": 0.005094, "peak_u": 969.969984, "rms_du": 0.173510, "J": 1.056943e-03, "updates": 3000},
+  {"name": "Proposed (ET-AC)", "sigma_e": 5.759930e-03, "sigma_pct": 0.003464, "max_e": 8.545782e-03, "max_pct": 0.005139, "peak_u": 1001.732447, "rms_du": 0.173538, "J": 1.066903e-03, "updates": 1252},
+  {"name": "Proposed, beta_val = 0.8", "sigma_e": 5.771052e-03, "sigma_pct": 0.003470, "max_e": 8.607418e-03, "max_pct": 0.005176, "peak_u": 961.252465, "rms_du": 0.173581, "J": 1.071905e-03, "updates": 773},
+  {"name": "Proposed, Theta(0) = 0, capped", "sigma_e": 5.760176e-03, "sigma_pct": 0.003464, "max_e": 8.545705e-03, "max_pct": 0.005139, "peak_u": 179.090665, "rms_du": 0.173538, "J": 1.066911e-03, "updates": 957}
+ ],
+ "robustness": [
+  {"case": "Nominal", "sigma_et": 5.759930e-03, "sigma_lqr": 5.736016e-03, "rms_du": 0.173538, "updates": 1252, "peak_et": 1001.732447},
+  {"case": "Mismatch, x0.7", "sigma_et": 4.447756e-03, "sigma_lqr": 4.428966e-03, "rms_du": 0.134325, "updates": 1274, "peak_et": 922.753950},
+  {"case": "Mismatch, x1.3", "sigma_et": 8.169919e-03, "sigma_lqr": 8.136352e-03, "rms_du": 0.244300, "updates": 1226, "peak_et": 1146.490066},
+  {"case": "Noise, sigma_n = 1e-3", "sigma_et": 5.769230e-03, "sigma_lqr": 5.754882e-03, "rms_du": 0.312486, "updates": 2681, "peak_et": 1001.653456},
+  {"case": "Noise, sigma_n = 1e-2", "sigma_et": 6.399203e-03, "sigma_lqr": 6.400448e-03, "rms_du": 2.596885, "updates": 2798, "peak_et": 1000.942560}
+ ],
+ "reweight": {"J_et": 4.585696e-03, "J_lqr_old": 5.378632e-03, "J_lqr_sched": 4.530474e-03, "recovered": 93.489, "old_worse": 18.721, "sigma_et": 4.360648e-03, "updates": 1857, "dist_new": 2.508538e-03},
+ "rsweep": [
+  {"R": 1.00, "sigma_e": 5.759930e-03, "max_e": 8.545782e-03, "peak_u": 1001.732447, "updates": 1252, "dist": 2.487782e-03},
+  {"R": 1.50, "sigma_e": 6.386949e-03, "max_e": 8.928002e-03, "peak_u": 731.046899, "updates": 1219, "dist": 2.487267e-03},
+  {"R": 2.00, "sigma_e": 6.808150e-03, "max_e": 9.132709e-03, "peak_u": 592.813305, "updates": 1216, "dist": 2.487373e-03},
+  {"R": 3.00, "sigma_e": 7.339849e-03, "max_e": 9.866567e-03, "peak_u": 452.631615, "updates": 1194, "dist": 2.484746e-03}
+ ],
+ "rswitch": [
+  {"R2": 2.0, "J_et": 2.484625e-03, "J_old": 2.721699e-03, "J_sched": 2.469269e-03, "recovered": 93.917, "old_worse": 10.223, "dist": 2.684052e-03, "sigma_e": 6.821899e-03},
+  {"R2": 3.0, "J_et": 2.613085e-03, "J_old": 3.265730e-03, "J_sched": 2.600842e-03, "recovered": 98.159, "old_worse": 25.564, "dist": 2.780730e-03, "sigma_e": 7.258635e-03}
+ ]
+}
