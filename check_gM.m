@@ -4,7 +4,7 @@
 %    (2) beta_val = 0.80, g_M = 7      ->  (C1) holds, skips 58.1%, sigma_e 5.760e-3
 %    (3) Assumption 6: |f0| = |-a1 z2 - a2 z1| <= 177.9
 %    (4) Assumption 8: |delta(t)| <= 2.2e-6 for t >= 19 s
-%  Writes aiwork/numbers_gM.txt
+%  Writes numbers_gM.txt, next to this script.
 
 root = fileparts(mfilename('fullpath'));
 cd(root); addpath(root);
@@ -12,7 +12,7 @@ build_param_model(false);
 base = params_default();
 b = base.nom.b;
 
-fid = fopen(fullfile(root, 'aiwork', 'numbers_gM.txt'), 'w');
+fid = fopen(fullfile(root, 'numbers_gM.txt'), 'w');
 lg = @(varargin) fprintf(fid, varargin{:});
 
 lg('=== (1),(2) g_M scan, as run_tables/run_gM prints it ===\n');
@@ -51,5 +51,5 @@ for tt = [10 15 19 20 25]
 end
 lg('max |delta| over the whole run : %.3e\n', max(abs(dl)));
 fclose(fid);
-type(fullfile(root, 'aiwork', 'numbers_gM.txt'));
+type(fullfile(root, 'numbers_gM.txt'));
 disp('CHECK DONE');

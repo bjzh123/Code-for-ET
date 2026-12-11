@@ -5,7 +5,7 @@
 %  which is what actually has to be positive definite.  This script recomputes M
 %  along the reported run from the logged weights (Theta_c and Gamma are both in
 %  the 15 logged states) and reports its spectrum.
-%  Writes aiwork/numbers_exc.txt
+%  Writes numbers_exc.txt, next to this script.
 
 root = fileparts(mfilename('fullpath'));
 cd(root); addpath(root);
@@ -43,7 +43,7 @@ for k = 1:n
     Tc(k) = min(eig(S));
 end
 
-fid = fopen(fullfile(root, 'aiwork', 'numbers_exc.txt'), 'w');
+fid = fopen(fullfile(root, 'numbers_exc.txt'), 'w');
 lg  = @(varargin) fprintf(fid, varargin{:});
 lg('sum_i psi_x psi_x^T / N : min eig = %.4f (closed form diag(540,270,540)/81 -> %.4f)\n', ...
    Tc(1), min(diag([540 270 540])/81));
@@ -57,5 +57,5 @@ lg('  at t = 30 s     : %.4e\n', Tm(end));
 lg('  max over run    : %.4e\n', max(Tm));
 lg('\ncondition number of M at t = 30 s : computed below\n');
 fclose(fid);
-type(fullfile(root, 'aiwork', 'numbers_exc.txt'));
+type(fullfile(root, 'numbers_exc.txt'));
 disp('EXC CHECK DONE');
