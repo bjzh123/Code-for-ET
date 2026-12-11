@@ -6,7 +6,7 @@
 root = fileparts(mfilename('fullpath'));
 cd(root); addpath(root);
 build_param_model(false);
-figdir = fullfile(root, 'paper', 'figures');
+figdir = fullfile(root, 'figures');
 if ~exist(figdir, 'dir'), mkdir(figdir); end
 
 FS  = 9;                    % tick / label size in the exported figure
@@ -156,8 +156,8 @@ exportgraphics(f, fullfile(figdir, 'weight_convergence.png'), 'Resolution', 300)
 % Fig. 7 (re-weighting) is NOT drawn here: it compares the triggered law with
 % the same law updated at every sampling instant, which this script does not
 % run.  It is produced by make_figure6.m, which caches its four runs in
-% aiwork/fig6_data.mat.  Run that script after this one, or run only this one
-% and leave paper/figures/reweighting.png as it is.
+% fig6_data.mat, which itself is written by make_figure6(true).  Run that script after this one, or run only this one
+% and leave figures/reweighting.png as it is.
 % ======================================================================
 % The runs above are still available for consistency checks.
 fprintf('figures written to %s\n', figdir);

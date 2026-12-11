@@ -12,8 +12,8 @@
 %    make_figure6(true)      recompute the four runs first (about 10 min)
 %
 %  Outputs
-%    paper/figures/reweighting.png   the figure
-%    aiwork/numbers_fig6.txt         every number the text quotes
+%    figures/reweighting.png    the figure
+%    numbers_fig6.txt           every number the text quotes
 %    fig6_data.mat                   the four runs, so the figure can be redrawn
 %                                    (kept in the root, next to tables_simulink.mat)
 
@@ -23,9 +23,9 @@ if nargin < 1, recompute = false; end
 root = fileparts(mfilename('fullpath'));
 cd(root); addpath(root);
 
-outdir = fullfile(root, 'aiwork');
+outdir = root;
 if ~exist(outdir, 'dir'), mkdir(outdir); end
-figdir = fullfile(root, 'paper', 'figures');
+figdir = fullfile(root, 'figures');
 if ~exist(figdir, 'dir'), mkdir(figdir); end
 datafile = fullfile(root, 'fig6_data.mat');
 
